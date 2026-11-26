@@ -1,0 +1,20 @@
+<?php
+namespace App\Http\Controllers\Api;
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+class AuthController extends Controller {
+ public function login(Request $request) {
+  $data=$request->validate(['email'=>'required|email','password'=>'required|string']);
+  $user=User::with('department')->where('email',$data['email'])->first();
+  if(!$user || !Hash::check($data['password'],$user->password) || !$user->is_active) throw ValidationException::withMessages(['email'=>['Identifiants invalides ou compte désactivé.']]);
+  return response()->json(['token'=>$user->createToken('ems-web')->plainTextToken,'user'=>$user]);
+ }
+ public function me(Request $request){return $request->user()->load('department');}
+ public function logout(Request $request){$request->user()->currentAccessToken()?->delete();return response()->json(['message'=>'Déconnecté.']);}
+ public function profile(Request $request){$user=$request->user();$data=$request->validate(['name'=>'sometimes|required|string|max:150','email'=>'sometimes|required|email|max:255|unique:users,email,'.$user->id,'phone'=>'nullable|string|max:32']);$user->update($data);return $user->fresh()->load('department');}
+ public function password(Request $request){$data=$request->validate(['current_password'=>'required','password'=>'required|string|min:12|confirmed']);if(!Hash::check($data['current_password'],$request->user()->password)) throw ValidationException::withMessages(['current_password'=>['Mot de passe actuel incorrect.']]);$request->user()->update(['password'=>$data['password']]);$request->user()->tokens()->delete();return response()->json(['message'=>'Mot de passe modifié. Reconnectez-vous.']);}
+ public function avatar(Request $request){$request->validate(['avatar'=>'required|image|mimes:jpg,jpeg,png,webp|max:2048']);$user=$request->user();$path=$request->file('avatar')->store('avatars','public');if($user->avatar_path) \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar_path);$user->update(['avatar_path'=>$path]);return $user->fresh();}
+}
