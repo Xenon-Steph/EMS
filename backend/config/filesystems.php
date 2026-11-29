@@ -15,6 +15,10 @@ return [
 
     'default' => env('FILESYSTEM_DISK', 'local'),
 
+    // Disque des photos de profil : 'public' en local, 's3' (Supabase Storage) en production,
+    // car le disque de Render est effacé à chaque déploiement.
+    'avatars' => env('AVATAR_DISK', 'public'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks
