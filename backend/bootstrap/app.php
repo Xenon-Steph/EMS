@@ -22,6 +22,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->throttleApi();
         $middleware->append(SecurityHeaders::class);
         $middleware->alias(['admin' => EnsureAdmin::class]);
+        // Les webhooks Stripe sont authentifiés par leur signature, pas par un jeton CSRF.
+        $middleware->validateCsrfTokens(except: ['stripe/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request, Throwable $e) => $request->is('api/*') || $request->expectsJson());

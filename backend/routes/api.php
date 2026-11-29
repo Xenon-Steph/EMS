@@ -1,6 +1,6 @@
 <?php
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\{AuthController,DashboardController,EmployeeController,DepartmentController,AttendanceController,LeaveController,PayrollController};
+use App\Http\Controllers\Api\{AuthController,BillingController,DashboardController,EmployeeController,DepartmentController,AttendanceController,LeaveController,PayrollController};
 Route::post('/login',[AuthController::class,'login'])->middleware('throttle:5,1');
 Route::middleware('auth:sanctum')->group(function(){
  Route::get('/me',[AuthController::class,'me']);Route::post('/logout',[AuthController::class,'logout']);
@@ -12,6 +12,7 @@ Route::middleware('auth:sanctum')->group(function(){
  Route::get('/payroll',[PayrollController::class,'index']);
  Route::middleware('admin')->group(function(){
   Route::apiResource('employees',EmployeeController::class);
+  Route::get('/billing',[BillingController::class,'show']);Route::post('/billing/checkout',[BillingController::class,'checkout'])->middleware('throttle:5,1');Route::post('/billing/portal',[BillingController::class,'portal'])->middleware('throttle:5,1');
   Route::post('/departments',[DepartmentController::class,'store']);Route::put('/departments/{department}',[DepartmentController::class,'update']);Route::delete('/departments/{department}',[DepartmentController::class,'destroy']);
   Route::patch('/leaves/{leave}/review',[LeaveController::class,'review']);Route::post('/payroll',[PayrollController::class,'store']);Route::patch('/payroll/{payroll}/paid',[PayrollController::class,'markPaid']);
  });
