@@ -46,6 +46,8 @@ class BillingController extends Controller
                 'success_url' => Billing::frontendUrl('/billing?checkout=success'),
                 'cancel_url' => Billing::frontendUrl('/billing?checkout=cancel'),
                 'locale' => 'fr',
+                // Checkout classique (Cashier) : Managed Payments est activé par défaut sur les nouveaux comptes Stripe.
+                'managed_payments' => ['enabled' => false],
             ]);
 
         ActivityLog::record('billing.checkout_started', null, ['seats' => $seats]);
