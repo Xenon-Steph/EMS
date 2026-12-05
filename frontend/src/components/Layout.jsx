@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, Building2, CalendarCheck, ClipboardList, Wallet, LogOut, Menu, X, Clock3, CalendarDays, CreditCard } from 'lucide-react';
+import { LayoutDashboard, Users, Building2, CalendarCheck, ClipboardList, Wallet, LogOut, Menu, X, CalendarDays, CreditCard } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { ThemeToggle } from '../theme';
+import Logo from './Logo';
 
 const workspace = [
   ['/', 'Tableau de bord', LayoutDashboard],
@@ -50,8 +51,9 @@ export default function Layout() {
     <div className="app-shell">
       <aside className={'sidebar ' + (open ? 'sidebar-open' : '')} aria-label="Navigation principale">
         <div className="brand">
-          <div className="brand-icon"><Clock3 size={15} /></div>
-          <div>EMS<small>Présences et paie</small></div>
+          <a className="brand-home" href="/" aria-label="EMS, retour au tableau de bord" onClick={(e) => { e.preventDefault(); close(); nav('/'); }}>
+            <Logo size={28} /><div>EMS<small>Présences et paie</small></div>
+          </a>
           <button className="icon-btn mobile-close" onClick={close} aria-label="Fermer le menu"><X size={18} /></button>
         </div>
         <nav>{workspace.map(([p, l, I]) => <Link key={p} path={p} label={l} Icon={I} onClick={close} />)}</nav>

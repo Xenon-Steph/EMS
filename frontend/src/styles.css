@@ -1,4 +1,4 @@
-/* EMS — design system (partagé avec NovaTask : seules les variables d'accent changent)
+/* EMS — design system (charte v2 : bleu + vert menthe, IBM Plex Sans) (partagé avec NovaTask : seules les variables d'accent changent)
    Voix : outil de travail quotidien, dense, précis et calme.
    Élément marquant : la frise de la journée (.day). Tout le reste reste sobre. */
 
@@ -6,12 +6,14 @@
   color-scheme:light;
   --bg:#F7F8FA;--surface:#FFFFFF;--sunken:#F1F2F5;--hover:#ECEEF2;
   --line:#E3E5EA;--line-strong:#CDD1D9;
-  --ink:#14161B;--muted:#656B78;--faint:#8D93A0;
+  --ink:#101828;--muted:#656B78;--faint:#8D93A0;
   --accent:#3B5BDB;--accent-hover:#3451C7;--accent-soft:#EDF1FE;--on-accent:#FFFFFF;
   --ok:#1F8A4C;--ok-soft:#E8F6EE;--warn:#A76200;--warn-soft:#FDF3E3;--bad:#C92A2A;--bad-soft:#FDECEC;--info:#3B5BDB;--info-soft:#EDF1FE;
   --shadow-pop:0 12px 32px rgb(20 22 27/.12),0 2px 6px rgb(20 22 27/.06);
   --r-s:6px;--r-m:10px;--r-l:14px;--side:232px;--top:56px;
-  --font:Geist,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-title:"IBM Plex Sans",system-ui,sans-serif;
+  --vivid:#10B981;--vivid-soft:#E3F7EF;--on-vivid:#062B1F;
 }
 :root[data-theme=dark]{
   color-scheme:dark;
@@ -21,6 +23,7 @@
   --accent:#7C93F0;--accent-hover:#93A6F4;--accent-soft:#1C2340;--on-accent:#0F1013;
   --ok:#4CC38A;--ok-soft:#14281E;--warn:#F1A93B;--warn-soft:#2B2112;--bad:#F07171;--bad-soft:#2E1717;--info:#7C93F0;--info-soft:#1C2340;
   --shadow-pop:0 16px 40px rgb(0 0 0/.5);
+  --vivid:#34D399;--vivid-soft:#0F2A21;--on-vivid:#0F1013;
 }
 
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 h1,h2,h3{margin:0;letter-spacing:-.01em}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-::selection{background:var(--accent-soft)}
+
 
 /* ---------- Structure ---------- */
 .app-shell{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
@@ -291,3 +294,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   .modal-actions .btn{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Charte v2 : logo, polices, couleur vive ---------- */
+h1,h2,h3,.brand,.brand-login,.mobile-brand,.breadcrumbs{font-family:var(--font-title)}
+.brand,.brand-login,.mobile-brand{font-weight:700;letter-spacing:-.015em}
+.logo{display:block;flex:none;border-radius:8px}
+.brand-home,a.brand-login,a.mobile-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;border-radius:var(--r-s)}
+.brand-home{flex:1;min-width:0}
+.brand-home:hover .logo,a.brand-login:hover .logo,a.mobile-brand:hover .logo{transform:rotate(-8deg)}
+.logo{transition:transform .2s ease}
+@media (prefers-reduced-motion:reduce){.logo{transition:none}}
+::selection{background:var(--vivid-soft)}
+.vivid-badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--vivid);color:var(--on-vivid);font-size:12px;font-weight:600}

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Mail, LockKeyhole, Eye, EyeOff, Clock3 } from 'lucide-react';
+import { Mail, LockKeyhole, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { errorText } from '../api';
 import { ThemeToggle } from '../theme';
+import Logo from '../components/Logo';
 
 // Frise décorative de la page de connexion : une journée type (08:30 → 17:30, pause 12:30 → 13:30).
 function SampleDay() {
@@ -40,7 +41,7 @@ export default function Login() {
     <div className="login-scene">
       <div className="theme-corner"><ThemeToggle /></div>
       <section className="login-story">
-        <div className="brand-login"><span className="brand-icon"><Clock3 size={15} /></span>EMS</div>
+        <a className="brand-login" href="/" aria-label="EMS, accueil"><Logo size={28} />EMS</a>
         <div className="story-content">
           <h1>Les présences, les congés et la paie de votre équipe, au même endroit.</h1>
           <p>Chaque collaborateur pointe en un clic. Vous validez les congés et préparez la paie à partir des heures réellement travaillées.</p>
@@ -50,7 +51,7 @@ export default function Login() {
       </section>
       <section className="login-panel">
         <div className="login-panel-inner">
-          <div className="mobile-brand"><span className="brand-icon"><Clock3 size={15} /></span>EMS</div>
+          <a className="mobile-brand" href="/" aria-label="EMS, accueil"><Logo size={28} />EMS</a>
           <h2>Se connecter</h2>
           <p>Utilisez l’adresse e-mail de votre compte EMS.</p>
           {error && <div className="login-error" role="alert">{error}</div>}
