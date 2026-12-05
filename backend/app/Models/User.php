@@ -10,7 +10,7 @@ class User extends Authenticatable {
     protected $hidden = ['password','remember_token','stripe_id','pm_type','pm_last_four','trial_ends_at'];
     protected $casts = ['password'=>'hashed','hired_at'=>'date:Y-m-d','salary'=>'decimal:2','is_active'=>'boolean'];
     protected $appends = ['avatar_url'];
-    public function getAvatarUrlAttribute(): ?string { return $this->avatar_path ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.avatars'))->url($this->avatar_path) : null; }
+    public function getAvatarUrlAttribute(): ?string { return ($this->avatar_path && str_starts_with($this->avatar_path, 'avatars/')) ? \Illuminate\Support\Facades\Storage::disk(config('filesystems.avatars'))->url($this->avatar_path) : null; }
     public function department() { return $this->belongsTo(Department::class); }
     public function attendances() { return $this->hasMany(Attendance::class); }
     public function leaveRequests() { return $this->hasMany(LeaveRequest::class); }

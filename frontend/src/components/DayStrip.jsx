@@ -28,6 +28,9 @@ export default function DayStrip({ onChange, onMessage }) {
       onChange?.();
     } catch (e) {
       onMessage?.(errorText(e), 'error');
+      // Le serveur a pu annuler une arrivée de plus de 24 h : on recharge pour afficher le bon bouton.
+      await load();
+      onChange?.();
     } finally { setBusy(false); }
   }
 
